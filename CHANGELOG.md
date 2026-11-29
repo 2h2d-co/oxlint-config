@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-11-29
+
+### Changed
+
+- Require `oxlint-tsgolint` 7.0.2008 as a peer dependency. Oxlint and `@oxlint/plugins` stay at
+  1.94.0, and the loaded correctness-rule inventory is unchanged. `oxlint-tsgolint` 7.0.2008 now
+  also reports global and declaration diagnostics. Consumers must update their exact
+  `oxlint-tsgolint` pin together with this package.
+
 ## [0.1.3] - 2026-11-24
 
 ### Changed
@@ -226,7 +235,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   integration tests.
 - Add anti-slop attribution and license notices for adapted implementations.
 
-[Unreleased]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.0...v0.1.1
