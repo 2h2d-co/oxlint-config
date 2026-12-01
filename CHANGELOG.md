@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-01
+
 ### Changed
 
 - Require Oxlint 1.95.0 as a peer dependency and depend on `@oxlint/plugins` 1.95.0.
