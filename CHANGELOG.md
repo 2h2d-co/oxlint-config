@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Require Oxlint 1.95.0 as a peer dependency and depend on `@oxlint/plugins` 1.95.0.
+  `oxlint-tsgolint` stays at 7.0.2008, and the loaded correctness-rule inventory is unchanged.
+  Consumers must update their exact Oxlint pin together with this package.
+
 ## [0.1.4] - 2026-11-29
 
 ### Changed
