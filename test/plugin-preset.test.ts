@@ -131,6 +131,10 @@ test("strict preset enables the adopted native rules", () => {
     "error",
     { requireCatchParameter: true },
   ]);
+  assert.deepEqual(strictRules["no-unused-vars"], [
+    "error",
+    { argsIgnorePattern: "^_.", caughtErrorsIgnorePattern: "^_.", varsIgnorePattern: "^_" },
+  ]);
 });
 
 test("strict preset disables reviewed correctness-category exceptions", () => {

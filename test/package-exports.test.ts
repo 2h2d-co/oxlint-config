@@ -76,6 +76,24 @@ test("Oxlint inherits the complete built configuration", async () => {
       [
         "export function accept(value: object): void { console.log(value); }",
         "export const invalidPromiseStatic = new Promise.resolve();",
+        "export function ignoredFailure(body: string): unknown {",
+        "  try {",
+        "    return JSON.parse(body);",
+        "  } catch (_error) {",
+        "    return undefined;",
+        "  }",
+        "}",
+        "export function ignoredRejection(work: Promise<void>): void {",
+        "  work.catch((_error: unknown) => undefined);",
+        "}",
+        "export function unmarkedFailure(body: string): unknown {",
+        "  try {",
+        "    return JSON.parse(body);",
+        "  } catch (error) {",
+        "    return undefined;",
+        "  }",
+        "}",
+        "export function bareParameter(_: string): void {}",
         "",
       ].join("\n"),
     );
@@ -121,6 +139,18 @@ test("Oxlint inherits the complete built configuration", async () => {
     assert.ok(isObject(report));
     const diagnostics = getProperty(report, "diagnostics");
     assert.ok(Array.isArray(diagnostics));
+    const unusedBindingLines = diagnostics
+      .filter(
+        (diagnostic) =>
+          isObject(diagnostic) && getProperty(diagnostic, "code") === "eslint(no-unused-vars)",
+      )
+      .map((diagnostic) => {
+        const labels = getProperty(diagnostic, "labels");
+        assert.ok(Array.isArray(labels), lintResult.stdout);
+        const span = getProperty(labels[0], "span");
+        return getProperty(span, "line");
+      });
+    assert.deepEqual(unusedBindingLines, [16, 20], lintResult.stdout);
     assert.equal(
       diagnostics.filter(
         (diagnostic) =>

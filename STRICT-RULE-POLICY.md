@@ -104,6 +104,7 @@ Oxlint's version-pinned native `correctness` category.
 | `no-new-wrappers`                                   | Prevent boxed primitives with object truthiness and identity.     |
 | `no-proto`                                          | Use explicit prototype inspection and mutation APIs.              |
 | `no-prototype-builtins`                             | Call prototype methods safely across untrusted object boundaries. |
+| `no-unused-vars`                                    | Mark intentionally unused bindings, including catch parameters.   |
 | `no-var`                                            | Use block-scoped declarations instead of function-scoped `var`.   |
 | `oxc/misrefactored-assign-op`                       | Detect targets accidentally retained in compound assignments.     |
 | `oxc/no-accumulating-spread`                        | Prevent quadratic copying while accumulating collections.         |
@@ -216,6 +217,16 @@ replacement built-in errors must preserve it as their `cause`. Whether a caught 
 logged or recorded remains a review decision: no custom syntax rule attempts to recognize
 project-specific diagnostic sinks.
 
+`no-unused-vars` ignores catch parameters and function arguments whose names start with `_`
+followed by at least one character, such as `_error`, and variables whose names start with `_`.
+A deliberately ignored failure is written as `catch (_error)` or `(_error: unknown) => {}` with a
+comment that states why ignoring it is safe. The argument and variable patterns restate Oxlint's
+defaults, which any options object would otherwise remove; the catch pattern is the only addition.
+Kaan chose this on 2026-12-04, when `oxlint-tsgolint` 7.0.2009 began reporting the `void error;`
+statements that consumers had used instead. Turning off `typescript/no-meaningless-void-operator`
+was rejected because this policy already prohibits `void error;`. Reworking each ignored failure
+to propagate or record it was rejected for routine adoption because it can change behavior.
+
 `2h2d/require-promise-rejection-parameter` closes the equivalent parameterless-callback gap for
 Promise-style `.catch` and `.then` rejection handlers. It deliberately does not infer whether
 mentioning the parameter constitutes adequate handling.
@@ -316,8 +327,9 @@ control-flow heuristics.
 
 The current native-only caught-error policy deliberately restores catch parameters despite the
 earlier migration result. Consumer adoption must not reintroduce `void error`, dummy reads, or
-paired unused-variable suppressions. Review each caught failure for propagation, diagnostics, or a
-documented best-effort contract; logging itself remains non-blocking.
+paired unused-variable suppressions; a `_`-prefixed name marks a deliberately ignored failure.
+Review each caught failure for propagation, diagnostics, or a documented best-effort contract;
+logging itself remains non-blocking.
 
 ## Deferred for later reconsideration
 

@@ -17,6 +17,14 @@ export const strictRules: DummyRuleMap = {
   "no-new-wrappers": "error",
   "no-proto": "error",
   "no-prototype-builtins": "error",
+  "no-unused-vars": [
+    "error",
+    {
+      argsIgnorePattern: "^_.",
+      caughtErrorsIgnorePattern: "^_.",
+      varsIgnorePattern: "^_",
+    },
+  ],
   "no-var": "error",
   "oxc/misrefactored-assign-op": "error",
   "oxc/no-accumulating-spread": "error",

@@ -13,7 +13,7 @@ The package combines:
 Install the package and its exact supported Oxlint version as development dependencies:
 
 ```bash
-npm install --save-dev --save-exact @2h2d/oxlint-config@0.1.6 oxlint@1.95.0 oxlint-tsgolint@7.0.2009
+npm install --save-dev --save-exact @2h2d/oxlint-config@0.1.7 oxlint@1.95.0 oxlint-tsgolint@7.0.2009
 ```
 
 ## Oxlint configuration
@@ -128,6 +128,14 @@ set with `oxlint --print-config <file>`.
   "no-new-wrappers": "error",
   "no-proto": "error",
   "no-prototype-builtins": "error",
+  "no-unused-vars": [
+    "error",
+    {
+      "argsIgnorePattern": "^_.",
+      "caughtErrorsIgnorePattern": "^_.",
+      "varsIgnorePattern": "^_"
+    }
+  ],
   "no-var": "error",
   "oxc/misrefactored-assign-op": "error",
   "oxc/no-accumulating-spread": "error",
@@ -265,7 +273,21 @@ Oxlint upgrades fail until each added, removed, or reclassified rule is reviewed
 Every catch must bind its failure, and replacement built-in errors must preserve that value as their
 `cause`. Promise-style rejection callbacks must likewise bind their rejection reason. Whether a
 caught failure should be logged or recorded is a review decision rather than a custom lint
-heuristic.
+heuristic. Name a deliberately ignored failure with a leading underscore and explain why in a
+comment:
+
+```ts
+try {
+  return readCache();
+} catch (_error) {
+  // A missing or unreadable cache only means no cache was kept.
+  return {};
+}
+```
+
+`no-unused-vars` ignores catch parameters and arguments named `_` plus at least one character, and
+variables whose names start with `_`. Do not write `void error;`; `oxlint-tsgolint` reports it under
+`no-meaningless-void-operator`.
 
 Every non-const type assertion and postfix non-null assertion is prohibited. `as const` remains
 allowed. Empty `{}` and unsafe `Function` contracts are prohibited. Object-type callables use

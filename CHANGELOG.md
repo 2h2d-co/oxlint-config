@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-04
+
+### Changed
+
+- `no-unused-vars` ignores a catch parameter whose name starts with `_`, such as
+  `catch (_error)`, so a deliberately ignored failure no longer needs a `void error;` statement,
+  which `oxlint-tsgolint` 7.0.2009 reports under `no-meaningless-void-operator`. Arguments named
+  `_` plus at least one character and variables starting with `_` stay ignored as before.
+
 ## [0.1.6] - 2026-12-04
 
 ### Changed
@@ -254,7 +263,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   integration tests.
 - Add anti-slop attribution and license notices for adapted implementations.
 
-[Unreleased]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.6...HEAD
+[Unreleased]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.7...HEAD
+[0.1.7]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.3...v0.1.4
