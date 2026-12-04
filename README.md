@@ -13,7 +13,7 @@ The package combines:
 Install the package and its exact supported Oxlint version as development dependencies:
 
 ```bash
-npm install --save-dev --save-exact @2h2d/oxlint-config@0.1.5 oxlint@1.95.0 oxlint-tsgolint@7.0.2008
+npm install --save-dev --save-exact @2h2d/oxlint-config@0.1.6 oxlint@1.95.0 oxlint-tsgolint@7.0.2009
 ```
 
 ## Oxlint configuration
@@ -317,7 +317,7 @@ Importing a native rule through `strictRules` does not move it into the `2h2d` n
 
 Oxlint JavaScript plugins are currently alpha and outside normal semantic-versioning guarantees.
 This package pins and tests Oxlint and `@oxlint/plugins` 1.95.0 with
-`oxlint-tsgolint` 7.0.2008. Update those versions together and validate the package-consumer
+`oxlint-tsgolint` 7.0.2009. Update those versions together and validate the package-consumer
 integration test before release.
 
 ## Development

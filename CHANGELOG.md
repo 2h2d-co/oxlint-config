@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-04
+
+### Changed
+
+- Require `oxlint-tsgolint` 7.0.2009 as a peer dependency. Oxlint and `@oxlint/plugins` stay at
+  1.95.0, and the loaded correctness-rule inventory is unchanged. In `oxlint-tsgolint` 7.0.2009,
+  `no-meaningless-void-operator` also reports `void` on non-call expressions,
+  `restrict-template-expressions` no longer overflows the stack on recursive arrays, and
+  `non-nullable-type-assertion-style` leaves JSDoc casts in JavaScript files alone. Consumers must
+  update their exact `oxlint-tsgolint` pin together with this package.
+
 ## [0.1.5] - 2026-12-01
 
 ### Changed
@@ -243,7 +254,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   integration tests.
 - Add anti-slop attribution and license notices for adapted implementations.
 
-[Unreleased]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.5...v0.1.6
+[0.1.5]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.1...v0.1.2
