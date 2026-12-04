@@ -9,6 +9,10 @@
   not create test, tooling, generated, or vendored exclusions.
 - Keep Oxlint and `@oxlint/plugins` on the same tested version line because JavaScript plugins are
   alpha and outside normal semantic-versioning guarantees.
+- Before releasing a new Oxlint, `@oxlint/plugins`, or `oxlint-tsgolint` requirement, lint every
+  consumer with the new versions, for example in a temporary worktree with them installed. A
+  release note that only fixes a rule can still report code that passed before: `oxlint-tsgolint`
+  7.0.2009 began reporting `void error;` under `no-meaningless-void-operator`.
 - Preserve `LICENSES/anti-slop-MIT.txt` and `THIRD_PARTY_NOTICES.md` while adapted anti-slop code
   remains.
 - Run `mise run check` before committing meaningful code changes. It runs `hk check --all --check`, `npm test`, `npm audit`, and `npm run pack:dry`.
