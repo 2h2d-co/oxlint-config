@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-08
+
+### Changed
+
+- Require Oxlint 1.96.0 as a peer dependency and depend on `@oxlint/plugins` 1.96.0.
+  `oxlint-tsgolint` stays at 7.0.2009, and the loaded correctness-rule inventory is unchanged.
+  In Oxlint 1.96.0, `preserve-caught-error` reports a missing catch parameter only when a new
+  error is thrown and attaches the diagnostic to the `throw` statement, covers all built-in error
+  constructors, and treats non-literal error options as an unknown cause. Consumers must update
+  their exact Oxlint pin together with this package.
+
 ## [0.1.7] - 2026-12-04
 
 ### Changed
@@ -263,7 +274,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   integration tests.
 - Add anti-slop attribution and license notices for adapted implementations.
 
-[Unreleased]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.7...HEAD
+[Unreleased]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.8...HEAD
+[0.1.8]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.7...v0.1.8
 [0.1.7]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.4...v0.1.5
