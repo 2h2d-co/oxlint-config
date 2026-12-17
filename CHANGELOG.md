@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-17
+
+### Changed
+
+- Require Oxlint 1.97.0 as a peer dependency and depend on `@oxlint/plugins` 1.97.0.
+  `oxlint-tsgolint` stays at 7.0.2009, and the loaded correctness-rule inventory is unchanged.
+  In Oxlint 1.97.0, `no-unused-vars` also reports discarded self-updates in loop bodies and in
+  returned callbacks and compound assignments made in another function. `use-isnan` replaces its
+  `isNaN(value)` fix with `Number.isNaN` suggestions and also checks the last operand of sequence
+  expressions. Consumers must update their exact Oxlint pin together with this package.
+
 ## [0.1.8] - 2026-12-08
 
 ### Changed
@@ -274,7 +285,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   integration tests.
 - Add anti-slop attribution and license notices for adapted implementations.
 
-[Unreleased]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.8...HEAD
+[Unreleased]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.9...HEAD
+[0.1.9]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.8...v0.1.9
 [0.1.8]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.7...v0.1.8
 [0.1.7]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/2h2d-co/oxlint-config/compare/v0.1.5...v0.1.6
