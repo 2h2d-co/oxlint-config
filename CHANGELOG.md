@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-21
+
+### Changed
+
+- Require Oxlint 1.98.0 as a peer dependency and depend on `@oxlint/plugins` 1.98.0.
+  `oxlint-tsgolint` stays at 7.0.2009, and the loaded correctness-rule inventory is unchanged.
+  In Oxlint 1.98.0, `no-unused-private-class-members` also checks TypeScript `private` class
+  members, bare `--no-ignore` disables all ignore sources, `--type-check` preserves TypeScript
+  warnings, `no-unused-vars` keeps referenced catch parameters and shorthand property keys in fixes
+  and skips delete fixes for rest siblings, and `no-useless-return` stops reporting returns whose
+  removal would cause switch fall-through. Consumers must update their exact Oxlint pin together
+  with this package.
+
 ## [0.1.9] - 2026-12-17
 
 ### Changed
