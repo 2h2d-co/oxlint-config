@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-26
+
+### Changed
+
+- Require `oxlint-tsgolint` 7.1.2000, which is built on TypeScript 7.1, as a peer dependency. Oxlint
+  and `@oxlint/plugins` stay at 1.98.0, and the loaded correctness-rule inventory is unchanged. In
+  `oxlint-tsgolint` 7.1.2000, `no-floating-promises` also reports `void` expressions in concise arrow
+  bodies, such as `() => void save()`, and promises behind parentheses or nested optional chains.
+  `no-misused-promises` also checks assignments used as conditions and allows async callbacks for
+  `Promise.prototype.finally`. Consumers must update their exact `oxlint-tsgolint` pin together with
+  this package.
+
 ## [0.1.10] - 2026-12-21
 
 ### Changed
